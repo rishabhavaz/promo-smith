@@ -5,6 +5,7 @@ Main application entry point.
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from src.config import SLACK_BOT_TOKEN, SLACK_APP_TOKEN
+from src.utils import watchdog
 from src.slack_ui.handlers import (
     handle_open_modal, handle_promo_submit, handle_promo_confirm,
     handle_extension_proceed, handle_user_status_proceed,
@@ -64,6 +65,7 @@ def main():
     """Start the Slack bot in Socket Mode."""
     print("⚡️ Promo Smith bot is starting... [v2 — 5-row table + device ID]")
     handler = SocketModeHandler(app, SLACK_APP_TOKEN)
+    watchdog.start(handler.client)
     handler.start()
     print("✅ Promo Smith bot is running! [v2]")
 
